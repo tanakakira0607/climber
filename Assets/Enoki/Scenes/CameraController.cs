@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
-    [SerializeField] Camera C;
+    Camera C;
     Vector2 TargetPos;
     public static bool AutoCameraMode = true;//カメラが揺れる演出など、任意でカメラを動かしたい場合に false にする。演出が終了したら true に戻すこと。
     public static float CameraSpeed = 1.0f;//カメラの移動速度

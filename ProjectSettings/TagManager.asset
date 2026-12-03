@@ -8,6 +8,7 @@ TagManager:
   - Flipper
   - PlayerSub
   - Spawner
+  - Mouse
   layers:
   - Default
   - TransparentFX

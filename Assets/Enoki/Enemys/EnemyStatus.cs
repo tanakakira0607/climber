@@ -24,7 +24,7 @@ public class EnemyStatus : MonoBehaviour
         int DamagedHP = HP - Damage;
         if (DamagedHP <= 0)
         {
-            PlayerStatus.GetScore((int)(ED.HitScore * GetKillScore(Damage)));
+            PlayerStatus.GetScore(ED.KillScore + (int)(ED.HitScore * GetKillScore(Damage)));
             HP = 0;
             Death();
         }
@@ -39,7 +39,7 @@ public class EnemyStatus : MonoBehaviour
     {
         int OverDamageValue = Damage - HP;
 
-        return ED.KillScore + (HP + (int)(OverDamageValue * PlayerStatus.OverScoreLoss));
+        return  HP + (int)(OverDamageValue * PlayerStatus.OverScoreLoss);
         
     }
 }

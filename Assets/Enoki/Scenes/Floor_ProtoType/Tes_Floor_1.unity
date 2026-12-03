@@ -2018,6 +2018,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Machine
   MachineNumber: 3
   NextStages: {fileID: 309915488}
+  Structures: []
+  Enemy_Spawns: []
 --- !u!4 &276106273
 Transform:
   m_ObjectHideFlags: 0
@@ -4084,6 +4086,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Machine
   MachineNumber: 2
   NextStages: {fileID: 2128581523}
+  Structures: []
+  Enemy_Spawns: []
 --- !u!4 &481144679
 Transform:
   m_ObjectHideFlags: 0
@@ -4921,6 +4925,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Machine
   MachineNumber: 5
   NextStages: {fileID: 158411008}
+  Structures: []
+  Enemy_Spawns: []
 --- !u!4 &563189268
 Transform:
   m_ObjectHideFlags: 0
@@ -7060,6 +7066,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Machine
   MachineNumber: 1
   NextStages: {fileID: 1350416939}
+  Structures: []
+  Enemy_Spawns: []
 --- !u!4 &772605366
 Transform:
   m_ObjectHideFlags: 0
@@ -14949,6 +14957,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Machine
   MachineNumber: 0
   NextStages: {fileID: 1798279774}
+  Structures: []
+  Enemy_Spawns: []
 --- !u!4 &1511755549
 Transform:
   m_ObjectHideFlags: 0
@@ -19996,6 +20006,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Machine
   MachineNumber: 4
   NextStages: {fileID: 326857607}
+  Structures: []
+  Enemy_Spawns: []
 --- !u!4 &2033683684
 Transform:
   m_ObjectHideFlags: 0

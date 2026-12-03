@@ -10,6 +10,6 @@ public class ATKUp : PowerUpCard//攻撃力上昇スキル
         else if (Level <= 9) ATKUpValue = 15 + Level - 3;
         else if (Level >= 10) ATKUpValue = 25 + Level -10;
 
-        PlayerStatus.ATK += ATKUpValue;
+        PlayerStatus.ATK += ATKUpValue;//変更の可能性あり
     }
 }
