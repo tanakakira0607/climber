@@ -1,30 +1,28 @@
 using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.AdaptivePerformance;
 
-public class PlayerStatus : MonoBehaviour//ƒfƒtƒHƒ‹ƒgƒXƒe[ƒ^ƒXAƒtƒƒA“à‚ÅŠl“¾‚µ‚½ƒpƒ[ƒAƒbƒv‚È‚Ç‚ğ“K—p‚·‚é
-{
-    static GameObject PS;
+[Serializable]
+public class PlayerStatus :Manager{//ƒfƒtƒHƒ‹ƒgƒXƒe[ƒ^ƒXAƒtƒƒA“à‚ÅŠl“¾‚µ‚½ƒpƒ[ƒAƒbƒv‚È‚Ç‚ğ“K—p‚·‚é
+    public int Life = 1;//c‚èƒ{[ƒ‹‚Ì”Bc‹@
+    public int ATK;//UŒ‚—Í
 
-    public static int Life = 1;//c‚èƒ{[ƒ‹‚Ì”Bc‹@
-    public static int ATK;//UŒ‚—Í
+    public int XP;//ûW‚µ‚½ŒoŒ±’l
+    public float XPBoost = 1;//ŒoŒ±’lŠl“¾”{—¦
+    public int PlayerLevel = 1;//ƒŒƒxƒ‹
 
-    public static int XP;//ûW‚µ‚½ŒoŒ±’l
-    public static float XPBoost = 1;//ŒoŒ±’lŠl“¾”{—¦
-    public static int PlayerLevel = 1;//ƒŒƒxƒ‹
+    public int Score = 0;//Šl“¾ƒXƒRƒA
+    public float ScoreBoost = 1;//ƒXƒRƒAŠl“¾”{—¦
+    public float OverScoreLoss = 1;//“G‚ğƒI[ƒo[ƒLƒ‹‚µ‚½ê‡A’´‰ß‚µ‚½•ª‚Ìƒ_ƒ[ƒW‚É‚æ‚éƒXƒRƒA‚ªŒ¸­‚·‚éB(EnemyStatus.GetDamage‚ğQÆ)
 
-    public static int Score = 0;//Šl“¾ƒXƒRƒA
-    public static float ScoreBoost = 1;//ƒXƒRƒAŠl“¾”{—¦
-    public static float OverScoreLoss = 1;//“G‚ğƒI[ƒo[ƒLƒ‹‚µ‚½ê‡A’´‰ß‚µ‚½•ª‚Ìƒ_ƒ[ƒW‚É‚æ‚éƒXƒRƒA‚ªŒ¸­‚·‚éB(EnemyStatus.GetDamage‚ğQÆ)
+    public List<PowerUpCard> GotPowerUps = new List<PowerUpCard>();
 
-    public static List<PowerUpCard> GotPowerUps = new List<PowerUpCard>();
+    public List<Player_Effect> PlayerEffect;
 
-    public static GameObject PlayerEffect;
-    [Header("ˆÈ‰ºA•\¦—p")]
+    /*
+    [Header("ˆÈ‰ºAƒCƒ“ƒXƒyƒNƒ^[‚Å‚Ì•\¦—p")]
     [Header("ƒvƒŒƒCƒ„[‚Ìƒpƒ‰ƒ[ƒ^")]
-
+    
     //ƒqƒGƒ‰ƒ‹ƒL[‚Å•\¦—p
     [SerializeField] int Left_Life = 0;
     [SerializeField] int Attack_Power = 0;
@@ -35,6 +33,7 @@ public class PlayerStatus : MonoBehaviour//ƒfƒtƒHƒ‹ƒgƒXƒe[ƒ^ƒXAƒtƒƒA“à‚ÅŠl“¾‚
     [SerializeField] float Score_Boost = 0;
     [SerializeField] float Over_Score_Loss = 0;
     [SerializeField] List<PowerUpCard> Got_Power_Ups = new List<PowerUpCard>();//Šl“¾—š—ğ‚Æ‚µ‚Ä‚à—˜—p‰Â”\
+    
 
     private void Update()
     {
@@ -48,14 +47,14 @@ public class PlayerStatus : MonoBehaviour//ƒfƒtƒHƒ‹ƒgƒXƒe[ƒ^ƒXAƒtƒƒA“à‚ÅŠl“¾‚
         Over_Score_Loss = OverScoreLoss;
         Got_Power_Ups = GotPowerUps;
     }
-    public static void ApplyDefaultStatus()
+    */
 
-    {
-        Life = 3 + DefaultStatus.LifeLv;
-        ATK = 10 + DefaultStatus.ATKLv * 2;
-        XPBoost = 1 + DefaultStatus.XPBoostLv * 0.4f;
-        ScoreBoost = 1 + DefaultStatus.ScoreBoostLv * 0.05f;
-        OverScoreLoss = 1 - DefaultStatus.OverScoreBoostLv * 0.1f;
+    public void ApplyDefaultStatus(){
+        Life = 3 + D_Player_Status().LifeLv;
+        ATK = 10 + D_Player_Status().ATKLv * 2;
+        XPBoost = 1 + D_Player_Status().XPBoostLv * 0.4f;
+        ScoreBoost = 1 + D_Player_Status().ScoreBoostLv * 0.05f;
+        OverScoreLoss = 1 - D_Player_Status().OverScoreBoostLv * 0.1f;
 
         //ƒvƒŒƒCƒ„[‰ŠúƒŒƒxƒ‹•ª‚¾‚¯ƒŒƒxƒ‹ƒAƒbƒv
         Debug.Log("‰ŠúƒXƒe[ƒ^ƒX“K—pŠ®—¹");
@@ -63,11 +62,11 @@ public class PlayerStatus : MonoBehaviour//ƒfƒtƒHƒ‹ƒgƒXƒe[ƒ^ƒXAƒtƒƒA“à‚ÅŠl“¾‚
 
     //public static List<PowerUpCard> GetPowerUps()
 
-
+    private void Start(){
+        StatusChange();
+    }
     //public static void StatusChangeTrigger(){ PS.GetComponent<PlayerStatus>().StatusChange(); }
-    public static void StatusChange() {//ƒXƒe[ƒ^ƒXXV‚Ìˆ— 
-        if(PlayerEffect==null)PlayerEffect = GameObject.Find("PlayerEffects");
-
+    public void StatusChange() {//ƒXƒe[ƒ^ƒXXV‚Ìˆ— 
         ApplyDefaultStatus();
 
         List<PowerUpCard> Counted_PowerUps_=new List<PowerUpCard>();//ƒXƒe[ƒ^ƒXŠî‘b’lã¸Œnƒpƒ[ƒAƒbƒv‚ğ“K—p‚·‚éˆê˜A‚Ìˆ—
@@ -75,7 +74,7 @@ public class PlayerStatus : MonoBehaviour//ƒfƒtƒHƒ‹ƒgƒXƒe[ƒ^ƒXAƒtƒƒA“à‚ÅŠl“¾‚
         {
             if (!Counted_PowerUps_.Contains(PUC)) Counted_PowerUps_.Add(PUC);
         }
-        foreach (PowerUpCard T_PUC in Counted_PowerUps_)//Šeí—Ş‚Ìƒpƒ[ƒAƒbƒv‚ğ‚Á‚Ä‚é” = ƒŒƒxƒ‹‚Å“K—p‚·‚é
+        foreach (PowerUpCard T_PUC in Counted_PowerUps_)//Šeí—Ş‚Ìƒpƒ[ƒAƒbƒv‚ğ ‚Á‚Ä‚é” = ƒŒƒxƒ‹ ‚Å“K—p‚·‚é
         {
             int Level = 0;
             foreach (PowerUpCard PUC in GotPowerUps)
@@ -85,28 +84,23 @@ public class PlayerStatus : MonoBehaviour//ƒfƒtƒHƒ‹ƒgƒXƒe[ƒ^ƒXAƒtƒƒA“à‚ÅŠl“¾‚
             T_PUC.Status(Level);
         }
 
-        foreach (Player_Effect PF in PlayerEffect.GetComponents<Player_Effect>())//Šeƒoƒt‚âƒfƒoƒt‚ğ“K—p‚·‚é
+        foreach (Player_Effect PF in PlayerEffect)//Šeƒoƒt‚âƒfƒoƒt‚ğ“K—p‚·‚é
         {
             PF.Status();
         }
-
     }
 
-    public static void ScoreReset()
-    {
+    public void ScoreReset(){
         Score = 0;
     }
-    public static void GetScore(int GetScore)
-    {
+    public void GetScore(int GetScore){
         Score += (int)(GetScore * ScoreBoost);
     }
 
-    public static void LifeDown()
-    {
+    public void LifeDown(){
         Life--;
     }
-    public static void GetXP()
-    {
+    public void GetXP(){
         /*
         if(XP > "NeedXP") {
             XP-=NeedXP;
@@ -115,16 +109,14 @@ public class PlayerStatus : MonoBehaviour//ƒfƒtƒHƒ‹ƒgƒXƒe[ƒ^ƒXAƒtƒƒA“à‚ÅŠl“¾‚
         */
     }
 
-    public static void LevelUp(LevelUpType Pattern)//ŒoŒ±’lûWˆÈŠO‚ÅƒŒƒxƒ‹‚ªã‚ª‚éƒpƒ^[ƒ“‚ğ‘z’è
-    {
+    public void LevelUp(LevelUpType Pattern){//ŒoŒ±’lûWˆÈŠO‚ÅƒŒƒxƒ‹‚ªã‚ª‚éƒpƒ^[ƒ“‚ğ‘z’è
         PlayerLevel++;
     }
 
     
 }
 
-public enum LevelUpType
-{
+public enum LevelUpType{
     XP=0,//ŒoŒ±’l‚É‚æ‚éƒŒƒxƒ‹ƒAƒbƒv
     LevelUpper =10//’¼ÚƒŒƒxƒ‹‚ğã‚°‚éƒAƒCƒeƒ€
 }

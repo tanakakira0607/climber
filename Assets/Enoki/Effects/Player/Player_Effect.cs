@@ -5,7 +5,7 @@ public class Player_Effect : Effect_Base
     [SerializeField] bool IsStatusEffect;
     private void Start()
     {
-        if(IsStatusEffect) PlayerStatus.StatusChange();
+    //    if(IsStatusEffect) PlayerStatus.StatusChange();
     }
     public virtual void Status() { }//ステータス変化系
 
@@ -15,7 +15,7 @@ public class Player_Effect : Effect_Base
 
     public override void TimeUpEffect()
     {
-        if (IsStatusEffect) PlayerStatus.StatusChange();
+        //if (IsStatusEffect) PlayerStatus.StatusChange();
         base.TimeUpEffect();
     }
 }

@@ -1,7 +1,6 @@
 using UnityEngine;
 
-public class Effect_Base : MonoBehaviour//オーバーライド元のクラス
-{
+public class Effect_Base : MonoBehaviour{//オーバーライド元のクラス
     public string effectName;//バフ・デバフの名称
 
     float Keep_Time;//持続時間

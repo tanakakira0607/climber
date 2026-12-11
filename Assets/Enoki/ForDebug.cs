@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class ForDebug : MonoBehaviour//ƒfƒoƒbƒO—pBInspector‚ÅApply‚ğTrue‚É‚·‚é‚Æ“K—p‚Å‚«‚é
 {
+    /*
     [SerializeField]bool Apply=false;
     [Header("‰ŠúƒXƒe[ƒ^ƒXƒŒƒxƒ‹")]
     [SerializeField] int Lifes = 0;
@@ -14,10 +15,10 @@ public class ForDebug : MonoBehaviour//ƒfƒoƒbƒO—pBInspector‚ÅApply‚ğTrue‚É‚·‚é‚
     {
         if (Apply)
         {
-            DefaultStatus.LifeLv = Lifes;
-            DefaultStatus.ATKLv = ATK;
-            DefaultStatus.XPBoostLv = XPBoost;
-            DefaultStatus.ScoreBoostLv = ScoreBoost;
+            //DefaultStatus.LifeLv = Lifes;
+            //DefaultStatus.ATKLv = ATK;
+            //DefaultStatus.XPBoostLv = XPBoost;
+            //DefaultStatus.ScoreBoostLv = ScoreBoost;
 
 
 
@@ -25,4 +26,5 @@ public class ForDebug : MonoBehaviour//ƒfƒoƒbƒO—pBInspector‚ÅApply‚ğTrue‚É‚·‚é‚
 
         }
     }
+    */
 }

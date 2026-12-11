@@ -32,7 +32,7 @@ public class Flipper : MachineParts
 
 
 
-            if (GetNumber() == Stage.RoomNumber)
+            if (GetNumber() == StageData().RoomNumber)
             {
                 if (Right) MyHJ2.useMotor = Input.RF;
                 else MyHJ2.useMotor = Input.LF;

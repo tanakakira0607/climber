@@ -9,6 +9,9 @@ TagManager:
   - PlayerSub
   - Spawner
   - Mouse
+  - Spring
+  - GameManager
+  - Spring_EMP
   layers:
   - Default
   - TransparentFX

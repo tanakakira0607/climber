@@ -1,14 +1,17 @@
 using UnityEngine;
 
-public class DefaultStatus : MonoBehaviour//プレイヤーの初期ステータス等
+
+public class DefaultStatus :Manager//プレイヤーの初期ステータス等マネジャー
 {
     [Header("数値はレベルを表すものとする")]
-    public static int LifeLv = 0;
-    public static int ATKLv = 0;
-    public static int ScoreBoostLv = 0;
-    public static int XPBoostLv = 0;
-    public static int OverScoreBoostLv = 0;
+    public int LifeLv = 0;
+    public int ATKLv = 0;
+    public int ScoreBoostLv = 0;
+    public int XPBoostLv = 0;
+    public int OverScoreBoostLv = 0;
 
+
+    /*
     [Header("以下、表示用")]
     [Header("初期ステータス強化レベル")]
     [SerializeField] int LifeLevel = 0;
@@ -24,4 +27,12 @@ public class DefaultStatus : MonoBehaviour//プレイヤーの初期ステータス等
         XP_BoostLevel = XPBoostLv;
         OverScoreLossCut_Level =OverScoreBoostLv ;
     }
+    */
+
+    private void Awake()
+    {
+        
+    }
+
+
 }

@@ -10,7 +10,7 @@ public class OutHole : MachineParts
         if (Hit.tag != "Player" && Hit.tag != "PlayerSub") return;
 
         if (Hit.tag == "Player")//落下時、残りライフの数を減らして移動
-            PlayerStatus.LifeDown();
+            PlayerData().LifeDown();
         Hit.layer = LayerMask.NameToLayer("Back_Ball");
         Hit.transform.position = Spawner.transform.position;               
     }

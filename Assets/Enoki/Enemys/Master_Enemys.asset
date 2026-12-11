@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e46b15779c53fb94e89c95a6722c3b09, type: 3}
-  m_Name: AllEnemys
+  m_Name: Master_Enemys
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDataBase
   EnemyDatas:
   - {fileID: 5122422175749840833, guid: 9faa217c85c36ca419abae7322afd2ce, type: 3}

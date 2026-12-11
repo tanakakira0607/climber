@@ -226,7 +226,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NextHole_Exit
   ShotVector: {x: -38, y: 16}
-  Machine: {fileID: 276106272}
   Delay: 1
 --- !u!61 &3321311
 BoxCollider2D:
@@ -288,7 +287,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 44458701}
-  - component: {fileID: 44458700}
   m_Layer: 0
   m_Name: Anchor
   m_TagString: Spawner
@@ -296,33 +294,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!50 &44458700
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 44458699}
-  m_BodyType: 2
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!4 &44458701
 Transform:
   m_ObjectHideFlags: 0
@@ -332,11 +303,11 @@ Transform:
   m_GameObject: {fileID: 44458699}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.08217527, y: -1.75, z: 0}
-  m_LocalScale: {x: 0.24169186, y: 0.34946755, z: 1}
+  m_LocalPosition: {x: -0.022280829, y: 8.277779, z: 0}
+  m_LocalScale: {x: 0.3021148, y: 0.34946755, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1960429948}
+  m_Father: {fileID: 1720203485}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &46784117
 GameObject:
@@ -1500,6 +1471,40 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &250118413
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 250118414}
+  m_Layer: 0
+  m_Name: Spring_0
+  m_TagString: Spring
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &250118414
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 250118413}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.2927799, y: 1.21781, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1404060938}
+  - {fileID: 863837997}
+  - {fileID: 1720203485}
+  m_Father: {fileID: 1511755549}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &253504231
 GameObject:
   m_ObjectHideFlags: 0
@@ -2017,9 +2022,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Machine
   MachineNumber: 3
-  NextStages: {fileID: 309915488}
   Structures: []
   Enemy_Spawns: []
+  NextStages_Gate: {fileID: 0}
 --- !u!4 &276106273
 Transform:
   m_ObjectHideFlags: 0
@@ -2052,8 +2057,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 279873198}
+  - component: {fileID: 279873199}
   m_Layer: 0
-  m_Name: Walls
+  m_Name: Structure
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2083,6 +2089,19 @@ Transform:
   - {fileID: 1163418898}
   m_Father: {fileID: 1511755549}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &279873199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 279873197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b560672796bdc74eab0d636e8df0587, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  i: 0
 --- !u!1 &288224378
 GameObject:
   m_ObjectHideFlags: 0
@@ -2531,8 +2550,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NextHole
   NextNum: 5
-  ST: {fileID: 463263697}
-  WaitTime: 2
+  Delay: 3
+  waitTime: 3
 --- !u!61 &332757617
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -3840,7 +3859,7 @@ GameObject:
   - component: {fileID: 463263697}
   m_Layer: 0
   m_Name: GameManager
-  m_TagString: Untagged
+  m_TagString: GameManager
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3872,11 +3891,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47313291170183344941552a66eedf91, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stage
-  Cam: {fileID: 0}
-  CameraPositions: {fileID: 11400000, guid: ab8b172eb42fb1f41867569dd8e19cf4, type: 2}
+  CameraPositions:
+  - {fileID: 11400000, guid: 25b8935dc00540b44bce36538e7f7e3c, type: 2}
+  - {fileID: 11400000, guid: c1051d701cddec748b07eee9c11c0921, type: 2}
+  - {fileID: 11400000, guid: 5e1df24c1917d6e4dbd6c2b0f3c90c58, type: 2}
+  - {fileID: 11400000, guid: 47bf5128a4d490044903c80533ce9639, type: 2}
+  - {fileID: 11400000, guid: a276f1b537a8a804f8127339778e5a84, type: 2}
+  - {fileID: 11400000, guid: a12342108b9f2cd47a20e52073c869ca, type: 2}
+  RoomNumber: 0
   LastStageNumber: 1234
-  Scores: 000000000000000000000000000000000000000000000000
+  Scores: 
   FloorScore: 0
+  EnemyPowered: 1
 --- !u!1 &478043431
 GameObject:
   m_ObjectHideFlags: 0
@@ -4085,9 +4111,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Machine
   MachineNumber: 2
-  NextStages: {fileID: 2128581523}
   Structures: []
   Enemy_Spawns: []
+  NextStages_Gate: {fileID: 0}
 --- !u!4 &481144679
 Transform:
   m_ObjectHideFlags: 0
@@ -4218,7 +4244,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NextHole_Exit
   ShotVector: {x: -38, y: 16}
-  Machine: {fileID: 481144678}
   Delay: 1
 --- !u!61 &495335274
 BoxCollider2D:
@@ -4511,7 +4536,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NextHole_Exit
   ShotVector: {x: -38, y: 16}
-  Machine: {fileID: 2033683683}
   Delay: 1
 --- !u!61 &518980209
 BoxCollider2D:
@@ -4888,11 +4912,11 @@ Transform:
   m_GameObject: {fileID: 559668944}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.08217527, y: -1.75, z: 0}
-  m_LocalScale: {x: 0.24169186, y: 0.34946755, z: 1}
+  m_LocalPosition: {x: 0.1027188, y: 2.980002, z: 0}
+  m_LocalScale: {x: 0.3021148, y: 0.12580831, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1074263091}
+  m_Father: {fileID: 2024071854}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &563189266
 GameObject:
@@ -4924,9 +4948,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Machine
   MachineNumber: 5
-  NextStages: {fileID: 158411008}
   Structures: []
   Enemy_Spawns: []
+  NextStages_Gate: {fileID: 0}
 --- !u!4 &563189268
 Transform:
   m_ObjectHideFlags: 0
@@ -5516,8 +5540,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NextHole
   NextNum: 2
-  ST: {fileID: 463263697}
-  WaitTime: 2
+  Delay: 3
+  waitTime: 3
 --- !u!61 &611427546
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -7065,9 +7089,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Machine
   MachineNumber: 1
-  NextStages: {fileID: 1350416939}
   Structures: []
   Enemy_Spawns: []
+  NextStages_Gate: {fileID: 0}
 --- !u!4 &772605366
 Transform:
   m_ObjectHideFlags: 0
@@ -7104,7 +7128,7 @@ GameObject:
   - component: {fileID: 777741201}
   - component: {fileID: 777741203}
   m_Layer: 6
-  m_Name: Next_Enter_0
+  m_Name: Next_Enter_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7141,8 +7165,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NextHole
   NextNum: 1
-  ST: {fileID: 463263697}
-  WaitTime: 2
+  Delay: 1
+  waitTime: 2
 --- !u!61 &777741202
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8380,7 +8404,7 @@ GameObject:
   - component: {fileID: 863837999}
   - component: {fileID: 863837998}
   m_Layer: 7
-  m_Name: Spring_W2
+  m_Name: S_W2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8395,11 +8419,11 @@ Transform:
   m_GameObject: {fileID: 863837996}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.49305138, y: -6.2398987, z: 0}
-  m_LocalScale: {x: 0.24169186, y: 12.626263, z: 1}
+  m_LocalPosition: {x: -1.7478695, y: -4.90629, z: 0}
+  m_LocalScale: {x: 1, y: 36.13, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1960429948}
+  m_Father: {fileID: 250118414}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &863837998
 BoxCollider2D:
@@ -8693,9 +8717,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89c102649c5baac4889c3f84254ec468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spring
-  SJ: {fileID: 0}
   DefaultForce: 1
-  SpringDownValue: 2
 --- !u!234 &897846482
 SliderJoint2D:
   m_ObjectHideFlags: 0
@@ -9254,7 +9276,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NextHole_Exit
   ShotVector: {x: -38, y: 16}
-  Machine: {fileID: 1511755548}
   Delay: 1
 --- !u!61 &958028948
 BoxCollider2D:
@@ -10524,7 +10545,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NextHole_Exit
   ShotVector: {x: -38, y: 16}
-  Machine: {fileID: 1511755548}
   Delay: 1
 --- !u!61 &1057361066
 BoxCollider2D:
@@ -11016,7 +11036,6 @@ Transform:
   m_Children:
   - {fileID: 527027449}
   - {fileID: 818025913}
-  - {fileID: 559668946}
   - {fileID: 2024071854}
   m_Father: {fileID: 563189268}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -11153,7 +11172,7 @@ GameObject:
   - component: {fileID: 1129459212}
   - component: {fileID: 1129459211}
   m_Layer: 6
-  m_Name: Next_Enter_0 (1)
+  m_Name: Next_Enter_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11249,8 +11268,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NextHole
   NextNum: 1
-  ST: {fileID: 463263697}
-  WaitTime: 2
+  Delay: 3
+  waitTime: 3
 --- !u!61 &1129459213
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -13879,7 +13898,7 @@ GameObject:
   - component: {fileID: 1404060940}
   - component: {fileID: 1404060939}
   m_Layer: 7
-  m_Name: Spring_W1
+  m_Name: S_W1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13894,11 +13913,11 @@ Transform:
   m_GameObject: {fileID: 1404060937}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.26, y: -6.2398987, z: 0}
-  m_LocalScale: {x: 0.24169186, y: 12.626263, z: 1}
+  m_LocalPosition: {x: -4.8636193, y: -4.90629, z: 0}
+  m_LocalScale: {x: 1, y: 36.13, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1960429948}
+  m_Father: {fileID: 250118414}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &1404060939
 BoxCollider2D:
@@ -14054,9 +14073,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89c102649c5baac4889c3f84254ec468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spring
-  SJ: {fileID: 0}
   DefaultForce: 1
-  SpringDownValue: 2
 --- !u!234 &1406788717
 SliderJoint2D:
   m_ObjectHideFlags: 0
@@ -14764,9 +14781,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89c102649c5baac4889c3f84254ec468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spring
-  SJ: {fileID: 0}
   DefaultForce: 1
-  SpringDownValue: 2
 --- !u!234 &1506334362
 SliderJoint2D:
   m_ObjectHideFlags: 0
@@ -14956,9 +14971,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Machine
   MachineNumber: 0
-  NextStages: {fileID: 1798279774}
   Structures: []
   Enemy_Spawns: []
+  NextStages_Gate: {fileID: 1798279774}
 --- !u!4 &1511755549
 Transform:
   m_ObjectHideFlags: 0
@@ -14974,7 +14989,7 @@ Transform:
   m_Children:
   - {fileID: 1798279775}
   - {fileID: 279873198}
-  - {fileID: 1960429948}
+  - {fileID: 250118414}
   - {fileID: 148322213}
   - {fileID: 36490459}
   - {fileID: 2006879934}
@@ -15518,7 +15533,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NextHole_Exit
   ShotVector: {x: -38, y: 16}
-  Machine: {fileID: 772605365}
   Delay: 1
 --- !u!61 &1602648022
 BoxCollider2D:
@@ -15995,8 +16009,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 18e9a7b46add4304fa1bc14b0a78bd06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NextRail
-  Delay: 2
-  WaitTime: 3
+  Delay: 3
+  WaitTime: 2
 --- !u!1 &1698638403
 GameObject:
   m_ObjectHideFlags: 0
@@ -16144,7 +16158,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1700837806}
-  - component: {fileID: 1700837805}
   - component: {fileID: 1700837804}
   m_Layer: 0
   m_Name: BallSpawner
@@ -16165,52 +16178,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8f6ae435eb95834a849b27641223af6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MachineParts
---- !u!61 &1700837805
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1700837803}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
-  m_EdgeRadius: 0
 --- !u!4 &1700837806
 Transform:
   m_ObjectHideFlags: 0
@@ -16375,10 +16342,9 @@ GameObject:
   - component: {fileID: 1720203485}
   - component: {fileID: 1720203490}
   - component: {fileID: 1720203489}
-  - component: {fileID: 1720203488}
-  - component: {fileID: 1720203487}
+  - component: {fileID: 1720203491}
   - component: {fileID: 1720203486}
-  m_Layer: 9
+  m_Layer: 7
   m_Name: Spring
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16394,12 +16360,14 @@ Transform:
   m_GameObject: {fileID: 1720203484}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -10.027778, z: 0}
-  m_LocalScale: {x: 0.8, y: 2.777778, z: 1}
+  m_LocalPosition: {x: -3.3741198, y: -15.745293, z: 0}
+  m_LocalScale: {x: 3.31, y: 2.8614962, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 44458701}
   - {fileID: 1700837806}
-  m_Father: {fileID: 1960429948}
+  - {fileID: 1960429948}
+  m_Father: {fileID: 250118414}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1720203486
 MonoBehaviour:
@@ -16413,63 +16381,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89c102649c5baac4889c3f84254ec468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spring
-  SJ: {fileID: 0}
-  DefaultForce: 1
-  SpringDownValue: 2
---- !u!234 &1720203487
-SliderJoint2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1720203484}
-  m_Enabled: 1
-  serializedVersion: 4
-  m_EnableCollision: 0
-  m_ConnectedRigidBody: {fileID: 44458700}
-  m_BreakForce: Infinity
-  m_BreakTorque: Infinity
-  m_BreakAction: 3
-  m_AutoConfigureConnectedAnchor: 0
-  m_Anchor: {x: 0, y: 0}
-  m_ConnectedAnchor: {x: 0, y: -23.68683}
-  m_AutoConfigureAngle: 0
-  m_Angle: -90
-  m_UseMotor: 0
-  m_Motor:
-    m_MotorSpeed: 10000
-    m_MaximumMotorForce: 80000
-  m_UseLimits: 1
-  m_TranslationLimits:
-    m_LowerTranslation: 0
-    m_UpperTranslation: 2
---- !u!50 &1720203488
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1720203484}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 12
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 30
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 1
+  DefaultForce: 16
 --- !u!61 &1720203489
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -16575,6 +16487,52 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!61 &1720203491
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1720203484}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.98}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
 --- !u!1 &1726938519
 GameObject:
   m_ObjectHideFlags: 0
@@ -16624,9 +16582,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89c102649c5baac4889c3f84254ec468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spring
-  SJ: {fileID: 0}
   DefaultForce: 1
-  SpringDownValue: 2
 --- !u!234 &1726938522
 SliderJoint2D:
   m_ObjectHideFlags: 0
@@ -17605,8 +17561,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NextHole
   NextNum: 4
-  ST: {fileID: 463263697}
-  WaitTime: 2
+  Delay: 3
+  waitTime: 3
 --- !u!61 &1844753339
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -17761,8 +17717,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NextHole
   NextNum: 3
-  ST: {fileID: 463263697}
-  WaitTime: 2
+  Delay: 3
+  waitTime: 3
 --- !u!61 &1860186172
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -18634,11 +18590,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5204807179856175589, guid: f4ed13afb5fb9734689ce1467fe5677c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 9.19
+      value: 7.86
       objectReference: {fileID: 0}
     - target: {fileID: 5204807179856175589, guid: f4ed13afb5fb9734689ce1467fe5677c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 3.83
       objectReference: {fileID: 0}
     - target: {fileID: 5204807179856175589, guid: f4ed13afb5fb9734689ce1467fe5677c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -19118,15 +19074,11 @@ Transform:
   m_GameObject: {fileID: 1960429947}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.4950895, y: 14.1669655, z: 0}
-  m_LocalScale: {x: 4.1375, y: 2.8614962, z: 1}
+  m_LocalPosition: {x: -0.12499991, y: 10.027779, z: 0}
+  m_LocalScale: {x: 1.25, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1404060938}
-  - {fileID: 863837997}
-  - {fileID: 44458701}
-  - {fileID: 1720203485}
-  m_Father: {fileID: 1511755549}
+  m_Children: []
+  m_Father: {fileID: 1720203485}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1960429949
 MonoBehaviour:
@@ -19798,6 +19750,7 @@ Transform:
   m_LocalScale: {x: 0.8, y: 2.777778, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 559668946}
   - {fileID: 1838699414}
   m_Father: {fileID: 1074263091}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -19813,9 +19766,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89c102649c5baac4889c3f84254ec468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spring
-  SJ: {fileID: 0}
   DefaultForce: 1
-  SpringDownValue: 2
 --- !u!234 &2024071856
 SliderJoint2D:
   m_ObjectHideFlags: 0
@@ -20005,9 +19956,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Machine
   MachineNumber: 4
-  NextStages: {fileID: 326857607}
   Structures: []
   Enemy_Spawns: []
+  NextStages_Gate: {fileID: 0}
 --- !u!4 &2033683684
 Transform:
   m_ObjectHideFlags: 0

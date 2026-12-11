@@ -9,6 +9,6 @@ public class ScoreUp : PowerUpCard
         if (Level <= 8) ScoreBoostUpValue = 0.25f * Level;
         else if(Level >= 9)ScoreBoostUpValue = Level - 5;
 
-        PlayerStatus.ScoreBoost = ScoreBoostUpValue;
+        //PlayerStatus.ScoreBoost = ScoreBoostUpValue;
     }
 }

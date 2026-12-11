@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] bool Space = false;
     void Update()
     {
-        Right = Space;Space = Left;Left = Right;//コンソールで Never usedを表示させないようにしているだけなのでお気になさらず
+        Right = Space;Space = Left;Left = Right;//コンソールで Never usedを表示させないようにしているだけなのでお気になさらず。
 
         if (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.fKey.isPressed || Mouse.current.leftButton.isPressed) { Input.LF = true; Left = true; }
         else { Input.LF = false; Left = false; }

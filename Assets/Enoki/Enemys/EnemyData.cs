@@ -9,6 +9,8 @@ public class EnemyData : ScriptableObject
     public Sprite EnemySprite;
     [Header("初期最大HP")]
     public int MaxHP = 10;
+    [Header("初期攻撃力 (フリッパーに対してのみ)")]
+    public int ATK = 10;
     [Header("命中時のスコア倍率")]
     public float HitScore = 5;
     [Header("撃破時のスコア")]
@@ -17,7 +19,8 @@ public class EnemyData : ScriptableObject
     public EnemyType Enemy_Type = EnemyType.Normal;
 
 
-    public int SetDefaultHP(){ return MaxHP; }
+    public int GetDefaultHP(){ return MaxHP; }
+    public int GetDefaultATK(){ return ATK; }
 
 
 }
