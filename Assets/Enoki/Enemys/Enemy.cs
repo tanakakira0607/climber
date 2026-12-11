@@ -13,7 +13,7 @@ public class Enemy : Sanu_Mono
         Status.ATK = (int)(ED.GetDefaultATK() * StageData().EnemyPowered);
     }
     public void Death(){//オーバーライド用。このまま使う場合は消滅するのみである
-        GetMachine(StageData().RoomNumber).KillEnemy(this);
+        GetMachine_Current().KillEnemy(this);
         Destroy(gameObject);
     }
     public void Enemy_Clear() { Destroy(gameObject); }//エネミーを死亡判定を出さずに消す
@@ -39,7 +39,7 @@ public class Enemy : Sanu_Mono
     {
         int OverDamageValue = Damage - Status.HP;
 
-        return Status.HP + (int)(OverDamageValue * PlayerData().OverScoreLoss);
+        return Status.HP + (int)(OverDamageValue * (1 - PlayerData().OverScoreLoss));
         
     }
 }

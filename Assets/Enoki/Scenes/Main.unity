@@ -470,6 +470,7 @@ MonoBehaviour:
   OverScoreLoss: 1
   GotPowerUps: []
   PlayerEffect: []
+  FlipperEffect: []
 --- !u!1 &1116574767
 GameObject:
   m_ObjectHideFlags: 0
@@ -623,11 +624,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc7b6fc3e3445c248be91d6bdaeb03ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefaultStatus
-  LifeLv: 12345
-  ATKLv: 3
-  ScoreBoostLv: 3
-  XPBoostLv: 3
-  OverScoreBoostLv: 3
+  LifeLv: 1
+  ATKLv: 1
+  ScoreBoostLv: 1
+  XPBoostLv: 1
+  OverScoreBoostLv: 1
 --- !u!1 &1387890391
 GameObject:
   m_ObjectHideFlags: 0

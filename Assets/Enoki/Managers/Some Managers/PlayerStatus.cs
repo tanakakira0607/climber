@@ -73,7 +73,6 @@ public class PlayerStatus :Manager{//ƒfƒtƒHƒ‹ƒgƒXƒe[ƒ^ƒXAƒtƒƒA“à‚ÅŠl“¾‚µ‚½ƒpƒ
         //ƒvƒŒƒCƒ„[‰ŠúƒŒƒxƒ‹•ª‚¾‚¯ƒŒƒxƒ‹ƒAƒbƒv
         Debug.Log("ƒ‰ƒ“ƒLƒ“ƒOƒ‚[ƒh : ‰ŠúƒXƒe[ƒ^ƒX“K—pŠ®—¹");
     }
-    //public static List<PowerUpCard> GetPowerUps()
 
     private void Start(){
         StatusChange();
@@ -112,7 +111,7 @@ public class PlayerStatus :Manager{//ƒfƒtƒHƒ‹ƒgƒXƒe[ƒ^ƒXAƒtƒƒA“à‚ÅŠl“¾‚µ‚½ƒpƒ
     }
 
     public void ScoreReset(){Score = 0;}
-    public void GetScore(int GetScore){Score += (int)(GetScore * ScoreBoost); GetMachine(StageData().RoomNumber).GetScore(); }
+    public void GetScore(int GetScore){Score += (int)(GetScore * ScoreBoost); GetMachine_Current().GetScore(); }
 
     public void LifeDown(){
         Life--;

@@ -20,7 +20,7 @@ public class Flipper : MachineParts
     int GetHP(int n) { return defaultFliperHP / n; }
     void FixedUpdate()
     {
-        if (FlipperHP < 0) { FlipperHP = 0; GetMachine(StageData().RoomNumber).breakFlipper(); }//フリッパーが壊れた時
+        if (FlipperHP < 0) { FlipperHP = 0; GetMachine_Current().breakFlipper(); }//フリッパーが壊れた時
         if (FlipperHP == 0)
         {
             breakTime += Time.fixedDeltaTime;

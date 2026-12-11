@@ -2,11 +2,21 @@ using UnityEngine;
 using System.Collections.Generic;
 
 public class Sanu_Mono : MonoBehaviour{ //通常のMonoBehaviourを継承し、オブジェクトを探す関数などをを追加したもの。これを継承することで、通常のMonoBehaviourの機能に加え、フリッパーやマシン、敵などを探す関数を利用できるようになる。
-                                    //ひとことでまとめるなら、MonoBehaviourの独自拡張版である。
+                                        //ひとことでまとめるなら、MonoBehaviourの独自拡張版である。
 
     //-------------------------------------------------------
-    
+
     //部屋番号を参照し、それに対応したマシンを取得する Numberはマシンの番号
+    public Machine GetMachine_Current()
+    {
+        List<GameObject> machines = FindMachines();
+        foreach (GameObject mch in machines)
+        {
+            if (mch.GetComponent<Machine>().MachineNumber == StageData().RoomNumber) return mch.GetComponent<Machine>();
+        }
+        return null;
+    }
+
     public Machine GetMachine(int Number){
         List<GameObject> machines = FindMachines();
         foreach (GameObject mch in machines){

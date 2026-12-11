@@ -28,14 +28,21 @@ public class Machine : Sanu_Mono{
         Clear = Struct.GetClear_Conditions();
         GameObject _Machine = Instantiate(Terrain, transform);_Machine.transform.parent = gameObject.transform;
     }
-    public void OpenNextStage(){ NextStages_Gate.gameObject.SetActive(true); }
+    public void OpenNextGate(){ NextStages_Gate.gameObject.SetActive(true); }
     public void CloseNextGate() { NextStages_Gate.gameObject.SetActive(false); }
 
+    void ClearCheck(){
+        if (Clear.Clear) OpenNextGate();//クリアー・クリアー
+        else CloseNextGate();
+    }
+
+
     //以下、オーバーライド用。クリアや失敗条件など...
-    public void breakFlipper() { Clear.BreakFlipper(); }
-    public void GetScore() { Clear.Score(); }
+    public void breakFlipper() { Clear.BreakFlipper(); ClearCheck(); }
+    public void GetScore() { Clear.Score(PlayerData().Score); ClearCheck(); }
 
     public void Time() { }
 
-    public void KillEnemy(Enemy enemy) { Clear.KilledEnemy(enemy.ED.EnemyNumber); }
+    public void KillEnemy(Enemy enemy) { Clear.KilledEnemy(enemy.ED.EnemyNumber); ClearCheck(); }
+    //ScriptableObjectにMonoインスタンスを渡すことはできないため、代わりに識別番号を渡している
 }
