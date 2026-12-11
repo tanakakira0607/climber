@@ -18,7 +18,7 @@ public class PowerUpCard : ScriptableObject
 
     public virtual void FlipperBreak(int Level) { }//フリッパーが破壊されたとき
 
-    public virtual void Status(int Level) { }//ステータス上昇系。ステータスを更新するときに使う
+    public virtual P_StatusChanges Status(int Level,P_StatusChanges Changes) { return Changes; }//ステータス上昇系。ステータスを更新するときに使う
 
     public virtual void TimeTrigger(int Level, float Time) { }//時間経過で発動系
 }

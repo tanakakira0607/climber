@@ -6,39 +6,38 @@ public class Sanu_Mono : MonoBehaviour{ //’Êí‚ÌMonoBehaviour‚ğŒp³‚µAƒIƒuƒWƒFƒ
 
     //-------------------------------------------------------
     
-    //Œ»İ‚Ì•”‰®”Ô†‚ğQÆ‚µA‚»‚ê‚É‘Î‰‚µ‚½ƒ}ƒVƒ“‚ğæ“¾‚·‚é
-    public Machine GetCurrentMachine(){
+    //•”‰®”Ô†‚ğQÆ‚µA‚»‚ê‚É‘Î‰‚µ‚½ƒ}ƒVƒ“‚ğæ“¾‚·‚é Number‚Íƒ}ƒVƒ“‚Ì”Ô†
+    public Machine GetMachine(int Number){
         List<GameObject> machines = FindMachines();
-        foreach (GameObject mch in machines)
-        {
-            if (mch.GetComponent<Machine>().MachineNumber == StageData().RoomNumber) return mch.GetComponent<Machine>();
+        foreach (GameObject mch in machines){
+            if (mch.GetComponent<Machine>().MachineNumber == Number) return mch.GetComponent<Machine>();
         }
         return null;
     }
     //GameObject”Å
-    public GameObject GetCurrentMachineGO(){
+    public GameObject GetMachine_O(int Number){
         List<GameObject> machines = FindMachines();
         foreach (GameObject mch in machines)
         {
-            if (mch.GetComponent<Machine>().MachineNumber == StageData().RoomNumber) return mch;
+            if (mch.GetComponent<Machine>().MachineNumber == Number) return mch;
         }
         return null;
     }
 
 
     //ƒAƒEƒgƒz[ƒ‹‚ğæ“¾‚·‚é
-    public GameObject GetOutHole(){
-        return GetCurrentMachineGO().GetComponentInChildren<OutHole>().gameObject;
+    public GameObject GetOutHole(int Number){
+        return GetMachine_O(Number).GetComponentInChildren<OutHole>().gameObject;
     }
 
-    //Œ»İ‚Ì•”‰®”Ô†‚É‘Î‰‚µ‚½ƒtƒŠƒbƒp[‚ğæ“¾‚·‚é (List‚È‚Ì‚Í‚Ğ‚Æ‚Â‚Ìƒ}ƒVƒ““à‚É•¡”‚ÌƒtƒŠƒbƒp[‚ª‘¶İ‚·‚é‚½‚ß)
-    public List<GameObject> GetFlippers(){
-        return FindFlippers().FindAll(flp => flp.GetComponent<MachineParts>().GetNumber() == StageData().RoomNumber);//Œ»İ‚Ì•”‰®”Ô†‚É‘Î‰‚µ‚½ƒtƒŠƒbƒp[‚ğæ“¾‚·‚é
+    //•”‰®”Ô†‚É‘Î‰‚µ‚½ƒtƒŠƒbƒp[‚ğæ“¾‚·‚é (List‚È‚Ì‚Í‚Ğ‚Æ‚Â‚Ìƒ}ƒVƒ““à‚É•¡”‚ÌƒtƒŠƒbƒp[‚ª‘¶İ‚·‚é‚½‚ß)
+    public List<GameObject> GetFlippers(int Number){
+        return FindFlippers().FindAll(flp => flp.GetComponent<MachineParts>().GetNumber() == Number);//•”‰®”Ô†‚É‘Î‰‚µ‚½ƒtƒŠƒbƒp[‚ğæ“¾‚·‚é
     }
 
     //Œ»İ‚Ì•”‰®”Ô†‚É‘Î‰‚µ‚½ƒXƒvƒŠƒ“ƒO‚ğæ“¾‚·‚é
-    public List<GameObject> GetSpring(){
-        return FindSprings().FindAll(spr => spr.GetComponent<MachineParts>().GetNumber() == StageData().RoomNumber);//Œ»İ‚Ì•”‰®”Ô†‚É‘Î‰‚µ‚½ƒtƒŠƒbƒp[‚ğæ“¾‚·‚é
+    public List<GameObject> GetSpring(int Number){
+        return FindSprings().FindAll(spr => spr.GetComponent<MachineParts>().GetNumber() == Number);//•”‰®”Ô†‚É‘Î‰‚µ‚½ƒtƒŠƒbƒp[‚ğæ“¾‚·‚é
     }
 
     //----------------------------------------------------
@@ -63,13 +62,12 @@ public class Sanu_Mono : MonoBehaviour{ //’Êí‚ÌMonoBehaviour‚ğŒp³‚µAƒIƒuƒWƒFƒ
         return machines;
     }
 
-    public List<GameObject> FindEnemys(){//“G”ÅBoŒ»’†‚ÌƒGƒlƒ~[‚Í‚·‚×‚ÄŒ»İ’§í’†‚Ìƒ}ƒVƒ““à‚É‚Ì‚İ‘¶İ‚·‚é‚½‚ßA
+    public List<Enemy> FindEnemys(){//“G”ÅBoŒ»’†‚ÌƒGƒlƒ~[‚Í‚·‚×‚ÄŒ»İ’§í’†‚Ìƒ}ƒVƒ““à‚É‚Ì‚İ‘¶İ‚·‚é‚½‚ßA
                                         //ƒtƒƒA“à‚Ì“G‚ğ‚·‚×‚Ä’T‚·‚±‚Æ‚ÍAŒ»İ’§í’†‚Ìƒ}ƒVƒ““à‚Ì“G‚ğ‚·‚×‚Ä’T‚·‚±‚Æ‚Æ“¯‹`‚Å‚ ‚éB
 
-        List<GameObject> enemys = new List<GameObject>();
-        foreach (GameObject emy in GameObject.FindGameObjectsWithTag("Enemy"))
-        {
-            enemys.Add(emy);
+        List<Enemy> enemys = new List<Enemy>();
+        foreach (GameObject emy in GameObject.FindGameObjectsWithTag("Enemy")){
+            enemys.Add(emy.GetComponent<Enemy>());
         }
         return enemys;
     }

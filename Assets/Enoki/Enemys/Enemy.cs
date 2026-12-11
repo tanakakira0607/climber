@@ -5,19 +5,18 @@ public class Enemy : Sanu_Mono
     [SerializeField]public EnemyData ED;//適用するエネミーデータ(個体の
     public Enemy_Status Status = new Enemy_Status();
 
-    private void Start()//後に召喚直後に適用する処理に差し替える予定。現状はステージロード時に適用する
-    {
-        GetDefaultStatus();
+    private void Start(){//後に召喚直後に適用する処理に差し替える予定。現状はステージロード時に適用する
+        GetStatus();
     }
-    public void GetDefaultStatus()
-    {
+    public void GetStatus(){
         Status.HP = (int)(ED.GetDefaultHP() * StageData().EnemyPowered);
         Status.ATK = (int)(ED.GetDefaultATK() * StageData().EnemyPowered);
     }
-    public void Death()//オーバーライド用。このまま使う場合は消滅するのみである
-    {
+    public void Death(){//オーバーライド用。このまま使う場合は消滅するのみである
+        GetMachine(StageData().RoomNumber).KillEnemy(this);
         Destroy(gameObject);
     }
+    public void Enemy_Clear() { Destroy(gameObject); }//エネミーを死亡判定を出さずに消す
     
     public void GetDamage(int Damage)
     {

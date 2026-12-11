@@ -963,7 +963,7 @@ MonoBehaviour:
   LastStageNumber: 1234
   Scores: 
   FloorScore: 0
-  EnemyPowered: 1
+  EnemyPowered: 5
 --- !u!4 &250118415
 Transform:
   m_ObjectHideFlags: 0

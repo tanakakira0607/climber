@@ -623,11 +623,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc7b6fc3e3445c248be91d6bdaeb03ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefaultStatus
-  LifeLv: 0
-  ATKLv: 0
-  ScoreBoostLv: 0
-  XPBoostLv: 0
-  OverScoreBoostLv: 0
+  LifeLv: 12345
+  ATKLv: 3
+  ScoreBoostLv: 3
+  XPBoostLv: 3
+  OverScoreBoostLv: 3
 --- !u!1 &1387890391
 GameObject:
   m_ObjectHideFlags: 0

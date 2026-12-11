@@ -4,8 +4,10 @@ using UnityEngine;
 public class EnemyData : ScriptableObject
 {
     [Header("図鑑番号")]
-    public int EnemyID = 1;//図鑑番号
-    [Header("図鑑イラスト")]
+    public int EnemyID = 1;//図鑑番号。亜種は同じ図鑑番号を共有したりするのもあり
+    [Header("エネミー番号。図鑑番号とは別のクリア条件等に使う識別番号")]
+    public int EnemyNumber = 0;
+    [Header("図鑑イラスト　画像サイズの比率はあらかじめ決めておくこと")]
     public Sprite EnemySprite;
     [Header("初期最大HP")]
     public int MaxHP = 10;

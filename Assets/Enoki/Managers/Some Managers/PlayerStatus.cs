@@ -17,8 +17,9 @@ public class PlayerStatus :Manager{//ƒfƒtƒHƒ‹ƒgƒXƒe[ƒ^ƒXAƒtƒƒA“à‚ÅŠl“¾‚µ‚½ƒpƒ
 
     public List<PowerUpCard> GotPowerUps = new List<PowerUpCard>();
 
-    public List<Player_Effect> PlayerEffect;
+    public List<Player_Effect> PlayerEffect = new List<Player_Effect>();
 
+    public List<Flipper_Effect> FlipperEffect = new List<Flipper_Effect>();
     /*
     [Header("ˆÈ‰ºAƒCƒ“ƒXƒyƒNƒ^[‚Å‚Ì•\¦—p")]
     [Header("ƒvƒŒƒCƒ„[‚Ìƒpƒ‰ƒ[ƒ^")]
@@ -49,17 +50,29 @@ public class PlayerStatus :Manager{//ƒfƒtƒHƒ‹ƒgƒXƒe[ƒ^ƒXAƒtƒƒA“à‚ÅŠl“¾‚µ‚½ƒpƒ
     }
     */
 
-    public void ApplyDefaultStatus(){
+    //’Êí‚Ì‰ŠúƒXƒe[ƒ^ƒX“K—p
+    void ApplyDefaultStatus(){
         Life = 3 + D_Player_Status().LifeLv;
-        ATK = 10 + D_Player_Status().ATKLv * 2;
+        ATK = 10 + D_Player_Status().ATKLv * 7;
         XPBoost = 1 + D_Player_Status().XPBoostLv * 0.4f;
-        ScoreBoost = 1 + D_Player_Status().ScoreBoostLv * 0.05f;
+        ScoreBoost = 1 + D_Player_Status().ScoreBoostLv * 0.15f;
         OverScoreLoss = 1 - D_Player_Status().OverScoreBoostLv * 0.1f;
 
         //ƒvƒŒƒCƒ„[‰ŠúƒŒƒxƒ‹•ª‚¾‚¯ƒŒƒxƒ‹ƒAƒbƒv
         Debug.Log("‰ŠúƒXƒe[ƒ^ƒX“K—pŠ®—¹");
     }
+    //ƒXƒRƒAƒAƒ^ƒbƒN—pAŒÅ’è‰ŠúƒXƒe[ƒ^ƒX
+    void ApplyDefaultStatus_OR()
+    {
+        Life = 3;
+        ATK = 25;
+        XPBoost = 1;
+        ScoreBoost = 1;
+        OverScoreLoss = 1;
 
+        //ƒvƒŒƒCƒ„[‰ŠúƒŒƒxƒ‹•ª‚¾‚¯ƒŒƒxƒ‹ƒAƒbƒv
+        Debug.Log("ƒ‰ƒ“ƒLƒ“ƒOƒ‚[ƒh : ‰ŠúƒXƒe[ƒ^ƒX“K—pŠ®—¹");
+    }
     //public static List<PowerUpCard> GetPowerUps()
 
     private void Start(){
@@ -67,35 +80,39 @@ public class PlayerStatus :Manager{//ƒfƒtƒHƒ‹ƒgƒXƒe[ƒ^ƒXAƒtƒƒA“à‚ÅŠl“¾‚µ‚½ƒpƒ
     }
     //public static void StatusChangeTrigger(){ PS.GetComponent<PlayerStatus>().StatusChange(); }
     public void StatusChange() {//ƒXƒe[ƒ^ƒXXV‚Ìˆ— 
-        ApplyDefaultStatus();
+        ApplyDefaultStatus();//1.ƒfƒtƒHƒ‹ƒgƒXƒe[ƒ^ƒX‚ğ“K—p‚·‚é
+        P_StatusChanges changes = new P_StatusChanges();
 
-        List<PowerUpCard> Counted_PowerUps_=new List<PowerUpCard>();//ƒXƒe[ƒ^ƒXŠî‘b’lã¸Œnƒpƒ[ƒAƒbƒv‚ğ“K—p‚·‚éˆê˜A‚Ìˆ—
-        foreach (PowerUpCard PUC in GotPowerUps)//í—Ş‚ğ‹L˜^‚·‚é
-        {
+        //2.ƒtƒƒA“à‚ÅŠl“¾‚µ‚½ƒpƒ[ƒAƒbƒv‚ğ“K—p‚·‚é
+        List<PowerUpCard> Counted_PowerUps_ = new List<PowerUpCard>();//ƒXƒe[ƒ^ƒXŠî‘b’lã¸Œnƒpƒ[ƒAƒbƒv‚ğ“K—p‚·‚éˆê˜A‚Ìˆ—
+        foreach (PowerUpCard PUC in GotPowerUps){//í—Ş‚ğ‹L˜^‚·‚é
             if (!Counted_PowerUps_.Contains(PUC)) Counted_PowerUps_.Add(PUC);
         }
-        foreach (PowerUpCard T_PUC in Counted_PowerUps_)//Šeí—Ş‚Ìƒpƒ[ƒAƒbƒv‚ğ ‚Á‚Ä‚é” = ƒŒƒxƒ‹ ‚Å“K—p‚·‚é
-        {
+        foreach (PowerUpCard T_PUC in Counted_PowerUps_){//Šeí—Ş‚Ìƒpƒ[ƒAƒbƒv‚ğ ‚Á‚Ä‚é” = ƒŒƒxƒ‹ ‚Å“K—p‚·‚é
             int Level = 0;
             foreach (PowerUpCard PUC in GotPowerUps)
             {
                 if(PUC==T_PUC)Level++;
             }
-            T_PUC.Status(Level);
+            changes = T_PUC.Status(Level,changes);
         }
 
-        foreach (Player_Effect PF in PlayerEffect)//Šeƒoƒt‚âƒfƒoƒt‚ğ“K—p‚·‚é
-        {
-            PF.Status();
+        //•ÏX’l‚ğ“K—p‚·‚é
+        Life += changes.P_HP;
+        ATK += changes.P_ATK;
+        XPBoost += changes.P_XPBoost;
+        ScoreBoost += changes.P_ScoreBoost;
+        OverScoreLoss -= changes.P_OverScoreLoss;
+
+
+        //3.ƒtƒƒA“à‚ÅŠl“¾‚µ‚½ƒoƒt‚âƒfƒoƒt‚ğ“K—p‚·‚é(PowerUp‚ğ“K—p‚µ‚½Œã‚ÌƒXƒe[ƒ^ƒX‚É“K—p‚·‚é)
+        foreach (Player_Effect PF in PlayerEffect){//Šeƒoƒt‚âƒfƒoƒt‚ğ“K—p‚·‚é
+            PF.Status(this);
         }
     }
 
-    public void ScoreReset(){
-        Score = 0;
-    }
-    public void GetScore(int GetScore){
-        Score += (int)(GetScore * ScoreBoost);
-    }
+    public void ScoreReset(){Score = 0;}
+    public void GetScore(int GetScore){Score += (int)(GetScore * ScoreBoost); GetMachine(StageData().RoomNumber).GetScore(); }
 
     public void LifeDown(){
         Life--;

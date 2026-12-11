@@ -19,6 +19,7 @@ public class NextHole : MachineParts
         if (Hit.tag != "Player") return;
         Hit.layer = LayerMask.NameToLayer("Back_Rail");
         Hit.GetComponent<Ball>().arrival(gameObject.transform.position);
+        foreach(Enemy enemy in FindEnemys()) enemy.Enemy_Clear();
         StageData().StageChange(NextNum);
         Camera_C().FollowPlayerMode = true;
         Camera_C().CameraSpeed = 0.3f;

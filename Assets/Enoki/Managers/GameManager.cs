@@ -8,7 +8,8 @@ public sealed class GameManager : MonoBehaviour//‚±‚ê‚ÍƒI[ƒo[ƒ‰ƒCƒhŒ³—pƒNƒ‰ƒX‚
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]//
     private static void ResetStatics() => Managers = null;//
 
-
+    [Header("¦ MainƒV[ƒ“‚ğâ‘Î‚É•Â‚¶‚È‚¢‚Å‚­‚¾‚³‚¢")]
+    [Header("")]
     [Header("İ’èŠÖ˜A")]
     [SerializeField] Options options;
 
