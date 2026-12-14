@@ -125,4 +125,7 @@ public class Sanu_Mono : MonoBehaviour{ //’Êí‚ÌMonoBehaviour‚ğŒp³‚µAƒIƒuƒWƒFƒ
     public Stage StageData(){//ƒQ[ƒ€ƒIƒuƒWƒFƒNƒg‚©‚çƒXƒe[ƒWƒf[ƒ^‚ğæ“¾‚·‚é
         return GameManager.Managers.Stage_Floor;
     }
+    public@EnemyDataBase EnemyAllData(){
+        return GameManager.Managers.All_Enemys;
+    }
 }

@@ -34,14 +34,16 @@ public sealed class GameManager : MonoBehaviour//‚±‚ê‚ÍƒI[ƒo[ƒ‰ƒCƒhŒ³—pƒNƒ‰ƒX‚
 
     public CameraController Camera_Controller => cameracontroller;
 
+    [Header("‚·‚×‚Ä‚ÌƒGƒlƒ~[‚Ìƒf[ƒ^")]
+    public EnemyDataBase All_Enemys{ get; private set; }
+
     //Stage‚ÍŒ»İƒvƒŒƒC’†‚ÌƒtƒƒA‚ğŠÇ—‚·‚éƒ}ƒlƒWƒƒ[‚Å‚ ‚é(“r’†‚Å•Û‚·‚éƒtƒƒA‚ğØ‚è‘Ö‚¦‚é‚±‚Æ‚à‚ ‚é‚½‚ßAƒVƒ“ƒOƒ‹ƒgƒ“‰»‚¹‚¸‚ÉAGameManager‚ÌƒvƒƒpƒeƒB‚Æ‚µ‚Ä•Û‚·‚é)
     [Header("Œ»İƒvƒŒƒC’†‚ÌƒtƒƒA (‚Ìƒ}ƒlƒWƒƒ[)")]
     public Stage Stage_Floor;
 
     //Q.Å‰‚©‚çpublic‚Å‚Í‚È‚­APrivate‚©‚çpublic‚É‚·‚é‚Ì‚Í‚È‚ºHA.Å‰‚©‚çpublic‚É‚µ‚Ä‚µ‚Ü‚¤‚ÆA‘¼‚ÌƒXƒNƒŠƒvƒg‚©‚çƒAƒNƒZƒX‚Å‚«‚Ä‚µ‚Ü‚¢AˆÓ}‚µ‚È‚¢’l‚Ì•ÏX‚ª‹N‚±‚é‰Â”\«‚ª‚ ‚é‚½‚ßB
     //
-    private void Awake()//‚Ç‚±‚©‚ç‚Å‚àƒAƒNƒZƒX‚Å‚«‚é‚æ‚¤‚É‚·‚é‚½‚ßAAwake()‚ÅManagers‚É©g‚ğ‘ã“ü‚·‚é
-    {
+    private void Awake(){//‚Ç‚±‚©‚ç‚Å‚àƒAƒNƒZƒX‚Å‚«‚é‚æ‚¤‚É‚·‚é‚½‚ßAAwake()‚ÅManagers‚É©g‚ğ‘ã“ü‚·‚é
         Managers = this;
     }
 }
