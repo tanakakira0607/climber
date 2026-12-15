@@ -46,7 +46,7 @@ public class Stage : Sanu_Mono//フロア内の情報を管理する。
     }
     public void StageChange(int NextStageNumber){
 
-        if (NextStageNumber == LastStageNumber)
+        if (RoomNumber == LastStageNumber)
         {
             //ステージクリアし、リザルトを表示(インゲームシーンを時間停止してリザルトシーンを上に重ねるように表示する)
         }

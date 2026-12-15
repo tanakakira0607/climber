@@ -47,7 +47,7 @@ public class Flipper : MachineParts
 
         
         /*
-        void FlipperRepaired()//修復時、トリガーとなるエフェクトを適用する
+        void FlipperRepaired()//
         {
             foreach (var effect in GetEffects())
             {

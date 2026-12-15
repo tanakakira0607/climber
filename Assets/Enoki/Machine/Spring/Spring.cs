@@ -4,7 +4,7 @@ public class Spring : MachineParts
 {
     Vector3 MyPosition;
     bool Hold = false;
-    [SerializeField] float DefaultForce = 8;
+    [SerializeField] float DefaultForce = 100;
     float Charge = 0;
 
     GameObject Anchor;
@@ -31,7 +31,7 @@ public class Spring : MachineParts
 
     void Shotball()
     {//アンカーの座標と自身の座標との距離を計算し、発射するベクトルと力を決定する
-        Vector2 Force = (AnchorPos() - (Vector2)transform.position * (DefaultForce * Charge));
+        Vector2 Force = (AnchorPos() - (Vector2)gameObject.transform.position) * (DefaultForce * Charge);
         foreach(var ball in Balls)
         {
             ball.GetComponent<Rigidbody2D>().AddForce(Force, ForceMode2D.Impulse);

@@ -39,6 +39,10 @@ public class Sanu_Mono : MonoBehaviour{ //’Êí‚ÌMonoBehaviour‚ğŒp³‚µAƒIƒuƒWƒFƒ
     public GameObject GetOutHole(int Number){
         return GetMachine_O(Number).GetComponentInChildren<OutHole>().gameObject;
     }
+    public OutHole GetOutHole_C(int Number)
+    {
+        return GetMachine_O(Number).GetComponentInChildren<OutHole>();
+    }
 
     //•”‰®”Ô†‚É‘Î‰‚µ‚½ƒtƒŠƒbƒp[‚ğæ“¾‚·‚é (List‚È‚Ì‚Í‚Ğ‚Æ‚Â‚Ìƒ}ƒVƒ““à‚É•¡”‚ÌƒtƒŠƒbƒp[‚ª‘¶İ‚·‚é‚½‚ß)
     public List<GameObject> GetFlippers(int Number){
@@ -106,7 +110,7 @@ public class Sanu_Mono : MonoBehaviour{ //’Êí‚ÌMonoBehaviour‚ğŒp³‚µAƒIƒuƒWƒFƒ
     }
 
     //----------------------------------------------------
-    //“Á’è‚ÌƒVƒXƒeƒ€Œn‚ÌƒIƒuƒWƒFƒNƒg‚ğ’T‚·ŠÖ”ŒQB—ªÌ‚Æ‚µ‚Äg‚¤‚±‚Æ‚ª‚Å‚«‚éB
+    //“Á’è‚ÌƒVƒXƒeƒ€Œn‚ÌƒIƒuƒWƒFƒNƒg‚ğ’T‚·ŠÖ”ŒQB—ªÌ‚Æ‚µ‚Äg‚¤‚±‚Æ‚ª‚Å‚«‚éBƒVƒ‡[ƒgƒJƒbƒg(•¶š”­‚È‚­‚È‚é)
     //—á‚¦‚ÎGameManager.Managers.Player_Status‚Æ’·‚Á‚½‚ç‚µ‚­‘‚­‘ã‚í‚è‚ÉAPlayerData()‚Æ‘‚­‚±‚Æ‚ª‚Å‚«‚éB(Sanu_Mono‚ğŒp³‚µ‚Ä‚¢‚éê‡‚ÉŒÀ‚é)
 
     public Options Options_(){

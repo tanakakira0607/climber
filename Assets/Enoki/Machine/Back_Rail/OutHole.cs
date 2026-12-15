@@ -11,7 +11,11 @@ public class OutHole : MachineParts
 
         if (Hit.tag == "Player")//落下時、残りライフの数を減らして移動
             PlayerData().LifeDown();
+        ReSpawn(Hit);
+    }
+
+    public void ReSpawn(GameObject Hit){
         Hit.layer = LayerMask.NameToLayer("Back_Ball");
-        Hit.transform.position = Spawner.transform.position;               
+        Hit.transform.position = Spawner.transform.position;   
     }
 }

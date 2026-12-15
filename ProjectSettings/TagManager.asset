@@ -13,6 +13,7 @@ TagManager:
   - GameManager
   - Spring_EMP
   - Machine
+  - Out_Hole
   layers:
   - Default
   - TransparentFX

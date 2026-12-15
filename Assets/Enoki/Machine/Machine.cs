@@ -3,48 +3,77 @@ using System.Collections.Generic;
 public class Machine : Sanu_Mono{
     [Header("自分の部屋(マシン)番号")]
     public int MachineNumber = 0;//
-    [Header("このマシンではフリッパーが壊れたことはないか")]
+    [Header("このマシンではフリッパーが壊れたことはあるか")]
     public bool BrokeFlipper = false;
 
     [Header("マシン内の地形")]
-    [Header("地形データは敵の出現テーブルやマシンのクリア条件を保持しており、ステージロード時に参照する。")]
-    [Header("読み込み時にまず地形データをランダムにひとつ読み込み、読み込まれた地形データに含まれる敵の出現テーブルやクリア条件を参照してランダムに決定される。")]
+    [Header("地形データは敵の出現テーブルを保持しており、ステージロード時に参照する。")]
+    [Header("読み込み時にまず地形データをランダムにひとつ読み込み、読み込まれた地形データに含まれる敵の出現テーブルを参照してランダムに決定される。")]
     [SerializeField] Machine_Structure[] MachineStructures;//(ランダム生成を想定して配列にしている)
 
-    [Header("選ばれた マシンの構成")]
-    public Machine_Structure Struct;//地形
-    [SerializeField] GameObject Terrain;
-    public GameObject Enemy_Spawns;//エネミーの出現テーブル
-    public List<Clear_Conditions> ClearCons;//汎用的なクリア条件
-    //public List<GameOver_Conditions> GameOverCons;//ゲームオーバー条件(検討中
+    [Header("クリア条件")]
+    public Clear_Conditions[] clear_conditions; //汎用的なクリア条件
+    Clear_Progress Progress = new Clear_Progress();//クリア進捗を管理するクラス
+
+
+    //public List<GameOver_Conditions> GameOverCons;//汎用的なゲームオーバー条件(検討中
 
     //public Clear_Conditions_inherent Clear_CI;//固有のクリア条件//オーバーライドすればいっか
     
+    /*
     [Header("クリア条件をひとつだけにする？")]
     [Header("-True にした場合、ランダムにひとつ選ばれる")]
     [Header("-False にした場合、すべて適用される")]
     [SerializeField] bool Single_ClearCondition = true;
+    */
+
 
     //[SerializeField] GameObject[] Enemy_Spawns;//マシン内の敵出現テーブル(ランダム生成を想定)
     [Header("以下、Don't Touch")]
     [SerializeField] GameObject NextStages_Gate;//次の部屋に移動するためのゲートをまとめた Emptyオブジェクト。マシンのクリア条件を満たすと開く。
+    
+    [Header("選ばれた マシンの構成")]
+    public Machine_Structure Struct;//地形
+    [SerializeField] GameObject Terrain;
+    public GameObject Enemy_Spawns;//エネミーの出現テーブル
+    
+
+    [Header("選ばれたクリア条件")]
+    public Clear_Conditions ClearCons;//選ばれたクリア条件
+    
     private void Start(){
+        if (NextStages_Gate == null) { Debug.LogError(MachineNumber + "：次のステージへ進むためのゲートがマシン内に存在していません"); return; }
+
+        if (MachineStructures == null) { Debug.LogError(MachineNumber+"：マシン構成が一つも含まれていません");return; }
+
+
         CloseNextGate();
         Struct = MachineStructures[Random.Range(0, MachineStructures.Length)];//マシンに登録されている構造からランダムに一つ抽選する
-        Terrain = Struct.GetTerrain(); 
+        if (Struct.terrain == null) { Debug.LogError(MachineNumber+"：マシン構成内に地形データが含まれていません");return; }
+        Terrain = Struct.GetTerrain();
+        if (Struct.EnemySpawns == null) { Debug.LogError(MachineNumber + "：マシン構成内にエネミースポーンが含まれていません"); return; }
         Enemy_Spawns = Struct.GetEnemy_Spawns();
 
-        ClearCons = new List<Clear_Conditions>();
-        if(Single_ClearCondition) ClearCons.Add(Struct.GetClear_Conditions_Single());
-        else ClearCons = Struct.GetClear_Conditions();
+        if (clear_conditions == null) { Debug.LogError(MachineNumber + "：クリア条件が含まれていません"); return; }
+        ClearCons = clear_conditions[Random.Range(0,clear_conditions.Length)];
 
-        GameObject _Machine = Instantiate(Terrain, transform); _Machine.transform.parent = gameObject.transform;
+        if(ClearCons.Use_Score)Progress.Need_Score = ClearCons.Need_Score;//必要スコアを適用
+        if(ClearCons.Use_Target)Progress.TargetNumber = ClearCons.TargetNumber;//ターゲット決定
+        Progress.NeedKills = ClearCons.NeedKills;//必要キル数
+
+        GameObject _Machine = Instantiate(Terrain); _Machine.transform.parent = gameObject.transform;
+        _Machine.transform.position = gameObject.transform.position;//地形を生成して位置を修正する
+
+        GameObject _Spawns = Instantiate(Enemy_Spawns);_Spawns.transform.parent = gameObject.transform;
+        _Spawns.transform.position = gameObject.transform.position;
+
+        if(MachineNumber == 0)GetOutHole_C(0).ReSpawn(FindPlayer());//もし自分が最初のマシンならボールを初期地点へ移動させる
     }
     public void OpenNextGate(){ NextStages_Gate.gameObject.SetActive(true); }
     public void CloseNextGate() { NextStages_Gate.gameObject.SetActive(false); }
-
+    
     void ClearCheck(){
-        if (ClearCons.TrueForAll(flag => flag.Clear)) { OpenNextGate(); }//クリアー・クリアー
+        if (Progress.Clear) { OpenNextGate(); }//クリアー・クリアー
         else CloseNextGate();
         BrokeFlipper = true;
     }
@@ -52,26 +81,25 @@ public class Machine : Sanu_Mono{
 
     //以下、クリアや失敗条件などに関する変化
     public void breakFlipper() { //フリッパーが壊れた時（条件にフリッパーの生存が含まれるならゲームオーバーになる）
+        BrokeFlipper = true;
         //ClearCons.ForEach(Clear => { 
         //    Clear.BreakFlipper();
         //});  ClearCheck();
 
     }
     public void GetScore() { //スコアを獲得時
-        ClearCons.ForEach(Clear => { 
-            Clear.Score(PlayerData().Score); 
-        }); ClearCheck();
+        Progress.Score(PlayerData().Score);
+        ClearCheck();
     }
 
     public void Time() { }
 
     public void KillEnemy(Enemy enemy) {
-        ClearCons.ForEach(Clear =>{
-            Clear.KilledEnemy(enemy.ED.EnemyNumber); ClearCheck();
-        });
+        Progress.KilledEnemy(enemy.ED.EnemyNumber);
+        ClearCheck();
     }//特定のエネミー（ボスとか）を倒したか、または指定数倒したかを判定するのに使う
     //ScriptableObjectにMonoインスタンスを渡すことはできないため、代わりに識別番号を渡している
 
 
-
+    
 }

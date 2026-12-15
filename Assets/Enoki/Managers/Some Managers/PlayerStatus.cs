@@ -114,6 +114,10 @@ public class PlayerStatus :Manager{//ƒfƒtƒHƒ‹ƒgƒXƒe[ƒ^ƒXAƒtƒƒA“à‚ÅŠl“¾‚µ‚½ƒpƒ
     public void GetScore(int GetScore){Score += (int)(GetScore * ScoreBoost); GetMachine_Current().GetScore(); }
 
     public void LifeDown(){
+        //‘Io‚Ì“Š“ü‚È‚Ç
+
+
+
         Life--;
     }
     public void GetXP(){

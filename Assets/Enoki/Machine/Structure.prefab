@@ -1173,7 +1173,7 @@ GameObject:
   - component: {fileID: 4384366751383939210}
   m_Layer: 0
   m_Name: OutHole
-  m_TagString: Untagged
+  m_TagString: Out_Hole
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1453,7 +1453,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89c102649c5baac4889c3f84254ec468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spring
-  DefaultForce: 16
+  DefaultForce: 100
 --- !u!1 &5037792071864565441
 GameObject:
   m_ObjectHideFlags: 0
@@ -2207,6 +2207,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3575954165242098492}
     m_Modifications:
+    - target: {fileID: 3948232624344782032, guid: 09aee1b2e3038ae4ea16f6aee8a336aa, type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: -4.005047
+      objectReference: {fileID: 0}
+    - target: {fileID: 3948232624344782032, guid: 09aee1b2e3038ae4ea16f6aee8a336aa, type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: -9.254202
+      objectReference: {fileID: 0}
     - target: {fileID: 4802751457282643735, guid: 09aee1b2e3038ae4ea16f6aee8a336aa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.25057
@@ -2269,6 +2277,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3575954165242098492}
     m_Modifications:
+    - target: {fileID: 3173578402703423549, guid: 374874417af09484f83b5448509b5fe3, type: 3}
+      propertyPath: m_ConnectedAnchor.x
+      value: -17.35459
+      objectReference: {fileID: 0}
+    - target: {fileID: 3173578402703423549, guid: 374874417af09484f83b5448509b5fe3, type: 3}
+      propertyPath: m_ConnectedAnchor.y
+      value: -9.292999
+      objectReference: {fileID: 0}
     - target: {fileID: 3430949877054074536, guid: 374874417af09484f83b5448509b5fe3, type: 3}
       propertyPath: m_Name
       value: Fliper_L
