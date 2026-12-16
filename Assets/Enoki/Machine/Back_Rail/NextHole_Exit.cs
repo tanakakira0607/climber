@@ -26,6 +26,7 @@ public class NextHole_Exit : MachineParts
         Hit.GetComponent<Rigidbody2D>().linearVelocity = ShotVector;
         Camera_C().CameraSpeed = 1;
         yield return new WaitForSeconds(0.6f);
-        GetMachineC().CloseNextGate();
+        P_GetMachineC().CloseNextGate();
+        GetMachine_Current().StartStage();
     }
 }

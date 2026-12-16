@@ -4,15 +4,14 @@ public class Spring : MachineParts
 {
     Vector3 MyPosition;
     bool Hold = false;
-    [SerializeField] float DefaultForce = 100;
+    [SerializeField] float DefaultForce = 1;
     float Charge = 0;
 
     GameObject Anchor;
 
     List<GameObject> Balls = new List<GameObject>();
 
-    Vector2 AnchorPos()
-    {
+    Vector2 AnchorPos(){
         return transform.Find("Anchor").gameObject.transform.position;
     }
 
@@ -31,9 +30,8 @@ public class Spring : MachineParts
 
     void Shotball()
     {//アンカーの座標と自身の座標との距離を計算し、発射するベクトルと力を決定する
-        Vector2 Force = (AnchorPos() - (Vector2)gameObject.transform.position) * (DefaultForce * Charge);
-        foreach(var ball in Balls)
-        {
+        Vector2 Force = (AnchorPos() - (Vector2)gameObject.transform.position) * (DefaultForce * ((Charge * 0.7f) + 0.3f) );
+        foreach(var ball in Balls){
             ball.GetComponent<Rigidbody2D>().AddForce(Force, ForceMode2D.Impulse);
         }
 
@@ -42,17 +40,13 @@ public class Spring : MachineParts
 
 
 
-    private void OnTriggerEnter2D(Collider2D col)
-    {
-        if(col.gameObject.tag=="Player"|| col.gameObject.tag == "PlayerSub")
-        {
+    private void OnTriggerEnter2D(Collider2D col){
+        if(col.gameObject.tag=="Player"|| col.gameObject.tag == "PlayerSub"){
             Balls.Add(col.gameObject);
         }
     }
-    private void OnTriggerExit2D(Collider2D col)
-    {
-        if (col.gameObject.tag == "Player" || col.gameObject.tag == "PlayerSub")
-        {
+    private void OnTriggerExit2D(Collider2D col){
+        if (col.gameObject.tag == "Player" || col.gameObject.tag == "PlayerSub"){
             Balls.Remove(col.gameObject);
         }
     }

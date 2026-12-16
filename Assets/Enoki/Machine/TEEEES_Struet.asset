@@ -14,6 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Machine_Structure
   terrain: {fileID: 3058199220727247023, guid: 87d99a565d9506543b4eeb8b6ba50241, type: 3}
   EnemySpawns:
-  - {fileID: 3058199220727247023, guid: 87d99a565d9506543b4eeb8b6ba50241, type: 3}
-  clear_conditions:
-  - {fileID: 11400000, guid: cc5198b321a269845863d677b164a21e, type: 2}
+  - {fileID: 3589908672504252970, guid: fa42c7843a706e344b226ce447c3b932, type: 3}

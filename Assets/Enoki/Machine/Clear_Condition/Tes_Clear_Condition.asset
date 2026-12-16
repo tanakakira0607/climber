@@ -15,5 +15,9 @@ MonoBehaviour:
   Use_Score: 1
   Need_Score: 88
   Use_Target: 0
-  TargetNumber: 0
-  NeedKills: 18
+  Need_TargetKills:
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  Use_Kills: 0
+  Need_Kills: 0

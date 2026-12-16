@@ -7,7 +7,7 @@ public class Machine : Sanu_Mono{
     public bool BrokeFlipper = false;
 
     [Header("マシン内の地形")]
-    [Header("地形データは敵の出現テーブルを保持しており、ステージロード時に参照する。")]
+    [Header("地形データは敵の出現を保持しており、ステージロード時に参照する。")]
     [Header("読み込み時にまず地形データをランダムにひとつ読み込み、読み込まれた地形データに含まれる敵の出現テーブルを参照してランダムに決定される。")]
     [SerializeField] Machine_Structure[] MachineStructures;//(ランダム生成を想定して配列にしている)
 
@@ -40,7 +40,11 @@ public class Machine : Sanu_Mono{
 
     [Header("選ばれたクリア条件")]
     public Clear_Conditions ClearCons;//選ばれたクリア条件
-    
+
+    [Header("選ばれたエネミースポーン")]
+    [SerializeField]GameObject _Spawns;
+    EnemySpawns Spawn;
+
     private void Start(){
         if (NextStages_Gate == null) { Debug.LogError(MachineNumber + "：次のステージへ進むためのゲートがマシン内に存在していません"); return; }
 
@@ -54,24 +58,38 @@ public class Machine : Sanu_Mono{
         if (Struct.EnemySpawns == null) { Debug.LogError(MachineNumber + "：マシン構成内にエネミースポーンが含まれていません"); return; }
         Enemy_Spawns = Struct.GetEnemy_Spawns();
 
+
         if (clear_conditions == null) { Debug.LogError(MachineNumber + "：クリア条件が含まれていません"); return; }
         ClearCons = clear_conditions[Random.Range(0,clear_conditions.Length)];
 
         if(ClearCons.Use_Score)Progress.Need_Score = ClearCons.Need_Score;//必要スコアを適用
-        if(ClearCons.Use_Target)Progress.TargetNumber = ClearCons.TargetNumber;//ターゲット決定
-        Progress.NeedKills = ClearCons.NeedKills;//必要キル数
+        if (ClearCons.Use_Target){
+            Progress.SetKillList(ClearCons.Need_TargetKills);//ターゲットとその必要キル数決定
+        }
+        if(ClearCons.Use_Kills)Progress.NeedKills = ClearCons.Need_Kills;//必要キル数(任意)
 
+        
         GameObject _Machine = Instantiate(Terrain); _Machine.transform.parent = gameObject.transform;
         _Machine.transform.position = gameObject.transform.position;//地形を生成して位置を修正する
 
-        GameObject _Spawns = Instantiate(Enemy_Spawns);_Spawns.transform.parent = gameObject.transform;
+        _Spawns = Instantiate(Enemy_Spawns);_Spawns.transform.parent = gameObject.transform;
         _Spawns.transform.position = gameObject.transform.position;
+        Spawn = _Spawns.GetComponent<EnemySpawns>();
+
 
         if(MachineNumber == 0)GetOutHole_C(0).ReSpawn(FindPlayer());//もし自分が最初のマシンならボールを初期地点へ移動させる
     }
-    public void OpenNextGate(){ NextStages_Gate.gameObject.SetActive(true); }
-    public void CloseNextGate() { NextStages_Gate.gameObject.SetActive(false); }
+
+
+    public void StartStage(){//自ステージが開始時、エネミースポーンの起動などを行う
+        Spawn.SpawnActive = true;
+    }
+
+
+    public void OpenNextGate(){ NextStages_Gate.gameObject.SetActive(true); }//ゲートを開ける
+    public void CloseNextGate() { NextStages_Gate.gameObject.SetActive(false); }//ゲートを閉じる
     
+
     void ClearCheck(){
         if (Progress.Clear) { OpenNextGate(); }//クリアー・クリアー
         else CloseNextGate();

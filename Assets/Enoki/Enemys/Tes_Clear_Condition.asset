@@ -13,7 +13,8 @@ MonoBehaviour:
   m_Name: Tes_Clear_Condition
   m_EditorClassIdentifier: Assembly-CSharp::Clear_Conditions
   Use_Score: 1
-  Need_Score: 88
+  Need_Score: 1
   Use_Target: 0
-  TargetNumber: -1
-  NeedKills: 0
+  Need_TargetKills: []
+  Use_Kills: 0
+  Need_Kills: 0

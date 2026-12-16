@@ -1453,7 +1453,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89c102649c5baac4889c3f84254ec468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spring
-  DefaultForce: 100
+  DefaultForce: 9.8
 --- !u!1 &5037792071864565441
 GameObject:
   m_ObjectHideFlags: 0
